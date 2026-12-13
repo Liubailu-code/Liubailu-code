@@ -1,6 +1,6 @@
 <svg width="840" height="168" viewBox="0 0 840 168" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Liubailu-code — AI Agent and Systems Engineering">
   <defs>
-    <linearGradient id="light-bay-bg" x1="532" y1="54" x2="532" y2="118" gradientUnits="userSpaceOnUse">
+    <linearGradient id="light-bay-bg" x1="532" y1="52" x2="532" y2="120" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#F6F8FA"/>
       <stop offset="100%" stop-color="#EFF2F5"/>
     </linearGradient>
@@ -9,49 +9,60 @@
       <stop offset="50%" stop-color="#6E7781" stop-opacity="0.65"/>
       <stop offset="100%" stop-color="#D0D7DE" stop-opacity="0.6"/>
     </linearGradient>
-    <radialGradient id="light-led-glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(34 22) scale(9)">
-      <stop offset="0%" stop-color="#D95A2B" stop-opacity="0.3"/>
+    <radialGradient id="light-led-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#D95A2B" stop-opacity="0.45"/>
       <stop offset="100%" stop-color="#D95A2B" stop-opacity="0"/>
     </radialGradient>
+    <linearGradient id="light-wave-grad" x1="620" y1="83" x2="720" y2="83" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0095E8"/>
+      <stop offset="50%" stop-color="#08B884"/>
+      <stop offset="100%" stop-color="#F04E23"/>
+    </linearGradient>
+    <clipPath id="light-scope-clip">
+      <rect x="622" y="70" width="96" height="26" rx="2"/>
+    </clipPath>
   </defs>
 
-  <!-- Native GitHub Light Canvas Chassis -->
-  <rect x="0.5" y="0.5" width="839" height="167" rx="10" fill="#FFFFFF" stroke="#D0D7DE"/>
+  <!-- Transparent chassis so it blends natively with GitHub Light themes -->
+  <rect x="0.5" y="0.5" width="839" height="167" rx="10" fill="none" stroke="#D0D7DE"/>
 
   <!-- Subtle corner chassis micro-screws -->
-  <g stroke="#D8DEE4" stroke-width="1">
-    <circle cx="13" cy="13" r="3" fill="#FFFFFF"/><line x1="11.2" y1="11.2" x2="14.8" y2="14.8"/>
-    <circle cx="827" cy="13" r="3" fill="#FFFFFF"/><line x1="825.2" y1="14.8" x2="828.8" y2="11.2"/>
-    <circle cx="13" cy="155" r="3" fill="#FFFFFF"/><line x1="11.2" y1="156.8" x2="14.8" y2="153.2"/>
-    <circle cx="827" cy="155" r="3" fill="#FFFFFF"/><line x1="825.2" y1="153.2" x2="828.8" y2="156.8"/>
+  <g stroke="#D8DEE4" stroke-width="1" fill="none">
+    <circle cx="13" cy="13" r="3"/><line x1="11.2" y1="11.2" x2="14.8" y2="14.8"/>
+    <circle cx="827" cy="13" r="3"/><line x1="825.2" y1="14.8" x2="828.8" y2="11.2"/>
+    <circle cx="13" cy="155" r="3"/><line x1="11.2" y1="156.8" x2="14.8" y2="153.2"/>
+    <circle cx="827" cy="155" r="3"/><line x1="825.2" y1="153.2" x2="828.8" y2="156.8"/>
   </g>
 
   <!-- Precision horizontal reference rails -->
   <line x1="28" y1="40" x2="812" y2="40" stroke="#EAEEF2" stroke-width="1"/>
   <line x1="28" y1="132" x2="812" y2="132" stroke="#EAEEF2" stroke-width="1"/>
 
-  <!-- Top Telemetry Rail -->
-  <circle cx="34" cy="22" r="8.5" fill="url(#light-led-glow)"/>
-  <circle cx="34" cy="22" r="3.4" fill="#D95A2B"/>
+  <!-- Top Telemetry Rail with breathing orange status LED -->
+  <circle cx="34" cy="22" r="8.5" fill="url(#light-led-glow)">
+    <animate attributeName="r" values="6.5;11;6.5" dur="2.6s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.45;0.95;0.45" dur="2.6s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="34" cy="22" r="3.4" fill="#D95A2B">
+    <animate attributeName="opacity" values="0.82;1;0.82" dur="2.6s" repeatCount="indefinite"/>
+  </circle>
   <text x="47" y="25.5" fill="#57606A" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" letter-spacing="1.3">LZ-DECK // AI AGENT &amp; SYSTEMS ENGINEERING</text>
   <text x="808" y="25.5" text-anchor="end" fill="#6E7781" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" letter-spacing="1.1">LI ZHENG · CH-A · UTC+8</text>
 
-  <!-- Signature LZ Tape Rotor Emblem (homage to LZ Tape Archive) -->
+  <!-- Signature Spinning LZ Tape Rotor Emblem -->
   <g transform="translate(62 86)">
-    <!-- Subtle outer recessed bezel -->
     <circle r="29" fill="#F6F8FA" stroke="#D8DEE4" stroke-width="1"/>
-    <!-- Rotor ring -->
-    <circle r="22" fill="none" stroke="#1F2328" stroke-opacity="0.88" stroke-width="2.6"/>
-    <!-- Three 120-deg rotor blades -->
-    <g fill="none" stroke="#1F2328" stroke-opacity="0.9" stroke-width="4" stroke-linecap="round">
-      <path d="M-5.2 -13.6 A14.6 14.6 0 0 1 5.2 -13.6"/>
-      <path d="M-5.2 -13.6 A14.6 14.6 0 0 1 5.2 -13.6" transform="rotate(120)"/>
-      <path d="M-5.2 -13.6 A14.6 14.6 0 0 1 5.2 -13.6" transform="rotate(240)"/>
+    <g>
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="14s" repeatCount="indefinite"/>
+      <circle r="22" fill="none" stroke="#1F2328" stroke-opacity="0.88" stroke-width="2.6"/>
+      <g fill="none" stroke="#1F2328" stroke-opacity="0.9" stroke-width="4" stroke-linecap="round">
+        <path d="M-5.2 -13.6 A14.6 14.6 0 0 1 5.2 -13.6"/>
+        <path d="M-5.2 -13.6 A14.6 14.6 0 0 1 5.2 -13.6" transform="rotate(120)"/>
+        <path d="M-5.2 -13.6 A14.6 14.6 0 0 1 5.2 -13.6" transform="rotate(240)"/>
+      </g>
+      <circle r="8" fill="none" stroke="#57606A" stroke-opacity="0.55" stroke-width="1.8"/>
+      <circle cy="-22" r="2.8" fill="#D95A2B"/>
     </g>
-    <!-- Inner ring -->
-    <circle r="8" fill="none" stroke="#57606A" stroke-opacity="0.55" stroke-width="1.8"/>
-    <!-- Sunlit Braun Orange index tick & core -->
-    <circle cy="-22" r="2.8" fill="#D95A2B"/>
     <circle r="4.8" fill="#D95A2B"/>
   </g>
 
@@ -61,12 +72,10 @@
 
   <!-- Right Industrial Cassette Deck Module -->
   <g>
-    <!-- Recessed acrylic bay window -->
     <rect x="532" y="52" width="276" height="68" rx="6" fill="url(#light-bay-bg)" stroke="#D0D7DE" stroke-width="1"/>
-    <!-- Inner subtle technical frame -->
     <rect x="536.5" y="56.5" width="267" height="59" rx="3.5" fill="none" stroke="#E1E6EB" stroke-width="0.75"/>
 
-    <!-- Top micro-ruler ticks inside window (centered at x=670) -->
+    <!-- Top micro-ruler ticks inside window -->
     <g stroke="#B6C0C9" stroke-width="1">
       <line x1="622" y1="57" x2="622" y2="62"/>
       <line x1="634" y1="57" x2="634" y2="60"/>
@@ -78,68 +87,103 @@
       <line x1="706" y1="57" x2="706" y2="60"/>
       <line x1="718" y1="57" x2="718" y2="62"/>
     </g>
-    <!-- Tiny orange index marker on ruler -->
-    <rect x="668.5" y="56.5" width="3" height="6.5" rx="0.5" fill="#D95A2B"/>
+    <!-- Gently sweeping orange tuner needle -->
+    <rect x="668.5" y="56.5" width="3" height="6.5" rx="0.5" fill="#D95A2B">
+      <animate attributeName="x" values="654;684;668.5;676;654" dur="8s" repeatCount="indefinite"/>
+    </rect>
 
-    <!-- Magnetic tape path connecting reels behind center scope -->
-    <path d="M584 65 L620 71 M720 71 L756 70" stroke="#D0D7DE" stroke-width="1" stroke-dasharray="2 2"/>
+    <!-- Animated magnetic tape travel path -->
+    <path d="M584 65 L620 71 M720 71 L756 70" stroke="#B6C0C9" stroke-width="1" stroke-dasharray="3 3">
+      <animate attributeName="stroke-dashoffset" from="12" to="0" dur="1.4s" repeatCount="indefinite"/>
+    </path>
     <path d="M584 107 L612 96 L728 96 L756 102" stroke="url(#light-tape-sheen)" stroke-width="1.2" fill="none"/>
 
-    <!-- Left Reel (larger wound tape pack, symmetric 52px from deck edge) -->
+    <!-- Left Reel (larger wound tape pack — slower realistic RPM) -->
     <g transform="translate(584 86)">
       <circle r="21" fill="#EAEFF4" stroke="#C5CED6" stroke-width="1"/>
-      <circle r="16.5" fill="none" stroke="#D0D7DE" stroke-width="2.5" stroke-dasharray="1.5 1.5"/>
-      <circle r="11" fill="#FFFFFF" stroke="#6E7781" stroke-width="1.2"/>
-      <g stroke="#57606A" stroke-width="1.6" stroke-linecap="round">
-        <line x1="0" y1="-9" x2="0" y2="-4.8"/>
-        <line x1="0" y1="-9" x2="0" y2="-4.8" transform="rotate(120)"/>
-        <line x1="0" y1="-9" x2="0" y2="-4.8" transform="rotate(240)"/>
+      <g>
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="9.5s" repeatCount="indefinite"/>
+        <circle r="16.5" fill="none" stroke="#D0D7DE" stroke-width="2.5" stroke-dasharray="3 3"/>
+        <circle r="11" fill="#FFFFFF" stroke="#6E7781" stroke-width="1.2"/>
+        <g stroke="#57606A" stroke-width="1.7" stroke-linecap="round">
+          <line x1="0" y1="-9" x2="0" y2="-4.8"/>
+          <line x1="0" y1="-9" x2="0" y2="-4.8" transform="rotate(120)"/>
+          <line x1="0" y1="-9" x2="0" y2="-4.8" transform="rotate(240)"/>
+        </g>
       </g>
       <circle r="3.4" fill="#EAEEF2" stroke="#6E7781" stroke-width="1"/>
     </g>
 
-    <!-- Right Reel (smaller take-up pack, symmetric 52px from deck edge) -->
+    <!-- Right Reel (smaller take-up pack — faster realistic RPM) -->
     <g transform="translate(756 86)">
       <circle r="16" fill="#EAEFF4" stroke="#C5CED6" stroke-width="1"/>
-      <circle r="11" fill="#FFFFFF" stroke="#6E7781" stroke-width="1.2"/>
-      <g stroke="#57606A" stroke-width="1.6" stroke-linecap="round" transform="rotate(42)">
-        <line x1="0" y1="-9" x2="0" y2="-4.8"/>
-        <line x1="0" y1="-9" x2="0" y2="-4.8" transform="rotate(120)"/>
-        <line x1="0" y1="-9" x2="0" y2="-4.8" transform="rotate(240)"/>
+      <g>
+        <animateTransform attributeName="transform" type="rotate" from="42" to="402" dur="6.8s" repeatCount="indefinite"/>
+        <circle r="11" fill="#FFFFFF" stroke="#6E7781" stroke-width="1.2"/>
+        <g stroke="#57606A" stroke-width="1.7" stroke-linecap="round">
+          <line x1="0" y1="-9" x2="0" y2="-4.8"/>
+          <line x1="0" y1="-9" x2="0" y2="-4.8" transform="rotate(120)"/>
+          <line x1="0" y1="-9" x2="0" y2="-4.8" transform="rotate(240)"/>
+        </g>
       </g>
       <circle r="3.4" fill="#EAEEF2" stroke="#6E7781" stroke-width="1"/>
     </g>
 
-    <!-- Center Signal / Scope Window between reels -->
+    <!-- Center Live Scrolling Oscilloscope Window -->
     <rect x="620" y="68" width="100" height="30" rx="3" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1"/>
-    <!-- Precision baseline -->
-    <line x1="626" y1="83" x2="714" y2="83" stroke="#EAEEF2" stroke-width="1"/>
-    <!-- Crisp oscilloscope / signal trace -->
-    <path d="M627 83 L636 83 L641 76 L647 90 L653 73 L659 92 L665 78 L671 86 L677 74 L683 89 L689 79 L695 85 L701 83 L713 83" stroke="#257DB8" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-    <!-- Highlight peak dots in sunlit orange -->
-    <circle cx="653" cy="73" r="1.8" fill="#D95A2B"/>
-    <circle cx="677" cy="74" r="1.8" fill="#D95A2B"/>
+    <line x1="624" y1="83" x2="716" y2="83" stroke="#EAEEF2" stroke-width="1"/>
+    <g clip-path="url(#light-scope-clip)">
+      <g>
+        <animateTransform attributeName="transform" type="translate" from="0 0" to="-96 0" dur="3.2s" repeatCount="indefinite"/>
+        <path d="M622 83 L630 83 L635 76 L641 90 L647 73 L653 92 L659 78 L665 86 L671 74 L677 89 L683 79 L689 85 L695 83 L718 83 L726 83 L731 76 L737 90 L743 73 L749 92 L755 78 L761 86 L767 74 L773 89 L779 79 L785 85 L791 83 L814 83" stroke="url(#light-wave-grad)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <circle cx="647" cy="73" r="1.8" fill="#E01875"/>
+        <circle cx="671" cy="74" r="1.8" fill="#D95A2B"/>
+        <circle cx="743" cy="73" r="1.8" fill="#E01875"/>
+        <circle cx="767" cy="74" r="1.8" fill="#D95A2B"/>
+      </g>
+    </g>
 
-    <!-- Window bottom micro-engraving -->
+    <!-- Window bottom micro-engraving with pulsing RUN LED -->
     <text x="620" y="111" fill="#6E7781" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.5" letter-spacing="0.9">SIDE A · C-90</text>
-    <circle cx="696" cy="108" r="2.2" fill="#1A7F37"/>
+    <circle cx="696" cy="108" r="2.2" fill="#08B884">
+      <animate attributeName="opacity" values="1;0.3;1" dur="1.5s" repeatCount="indefinite"/>
+    </circle>
     <text x="720" y="111" text-anchor="end" fill="#57606A" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.5" letter-spacing="0.8">RUN</text>
   </g>
 
-  <!-- Bottom Calibration & Status Rail -->
+  <!-- Bottom Calibration & Live Dancing VU Signal Rail -->
   <text x="28" y="153" fill="#6E7781" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" letter-spacing="1.6">BUILD · VERIFY · SHIP</text>
 
-  <!-- Right bottom uniform segmented VU / telemetry meter (aligns cleanly to x=808) -->
   <g transform="translate(658 146)">
     <text x="-10" y="7" text-anchor="end" fill="#6E7781" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9" letter-spacing="1">SIG</text>
-    <rect x="0" y="1.5" width="14" height="4.5" rx="1" fill="#1A7F37" fill-opacity="0.72"/>
-    <rect x="17" y="1.5" width="14" height="4.5" rx="1" fill="#1A7F37" fill-opacity="0.72"/>
-    <rect x="34" y="1.5" width="14" height="4.5" rx="1" fill="#1A7F37" fill-opacity="0.72"/>
-    <rect x="51" y="1.5" width="14" height="4.5" rx="1" fill="#1A7F37" fill-opacity="0.72"/>
-    <rect x="68" y="1.5" width="14" height="4.5" rx="1" fill="#D95A2B" fill-opacity="0.85"/>
-    <rect x="85" y="1.5" width="14" height="4.5" rx="1" fill="#D95A2B" fill-opacity="0.85"/>
-    <rect x="102" y="1.5" width="14" height="4.5" rx="1" fill="#EAEEF2"/>
-    <rect x="119" y="1.5" width="14" height="4.5" rx="1" fill="#EAEEF2"/>
-    <rect x="136" y="1.5" width="14" height="4.5" rx="1" fill="#EAEEF2"/>
+    <g fill="#EAEEF2">
+      <rect x="0" y="1.5" width="14" height="4.5" rx="1"/>
+      <rect x="17" y="1.5" width="14" height="4.5" rx="1"/>
+      <rect x="34" y="1.5" width="14" height="4.5" rx="1"/>
+      <rect x="51" y="1.5" width="14" height="4.5" rx="1"/>
+      <rect x="68" y="1.5" width="14" height="4.5" rx="1"/>
+      <rect x="85" y="1.5" width="14" height="4.5" rx="1"/>
+      <rect x="102" y="1.5" width="14" height="4.5" rx="1"/>
+      <rect x="119" y="1.5" width="14" height="4.5" rx="1"/>
+      <rect x="136" y="1.5" width="14" height="4.5" rx="1"/>
+    </g>
+    <rect x="0" y="1.5" width="14" height="4.5" rx="1" fill="#4353FF" fill-opacity="0.9"/>
+    <rect x="17" y="1.5" width="14" height="4.5" rx="1" fill="#0095E8" fill-opacity="0.9"/>
+    <rect x="34" y="1.5" width="14" height="4.5" rx="1" fill="#00B4AA" fill-opacity="0.9"/>
+    <rect x="51" y="1.5" width="14" height="4.5" rx="1" fill="#08B884" fill-opacity="0.9">
+      <animate attributeName="opacity" values="0.95;0.45;0.95;0.95;0.95" dur="1.8s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="68" y="1.5" width="14" height="4.5" rx="1" fill="#E59800">
+      <animate attributeName="opacity" values="0.95;0.95;0.2;0.95;0.85" dur="1.5s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="85" y="1.5" width="14" height="4.5" rx="1" fill="#F04E23">
+      <animate attributeName="opacity" values="0.95;0.15;0.95;0.15;0.9" dur="1.3s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="102" y="1.5" width="14" height="4.5" rx="1" fill="#E83058">
+      <animate attributeName="opacity" values="0.1;0.95;0.1;0.85;0.1" dur="1.7s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="119" y="1.5" width="14" height="4.5" rx="1" fill="#E01875">
+      <animate attributeName="opacity" values="0;0;0.95;0;0" dur="2.3s" repeatCount="indefinite"/>
+    </rect>
   </g>
 </svg>

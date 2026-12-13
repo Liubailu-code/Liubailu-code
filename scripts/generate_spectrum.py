@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate dark & light 52-week vibrant studio VU spectrum SVGs from GitHub contributions.
+"""Generate animated dark & light 52-week vibrant studio VU spectrum SVGs from GitHub contributions.
 
 Zero external dependencies (Python 3 standard library only).
 Supports live GitHub GraphQL fetch via GITHUB_TOKEN / GH_CONTRIB_TOKEN, or --demo for local preview.
@@ -45,7 +45,6 @@ MONTH_ABBR = [
 
 THEMES: dict[str, dict[str, Any]] = {
     "dark": {
-        "bg": "#0D1117",
         "border": "#30363D",
         "screw_stroke": "#21262D",
         "rail": "#21262D",
@@ -58,6 +57,9 @@ THEMES: dict[str, dict[str, Any]] = {
         "text_muted": "#6E7681",
         "led_online": "#00C2FF",
         "peak_cap": "#FF2E88",
+        "scan_line": "#00C2FF",
+        "scan_trail": "#00C2FF",
+        "scan_trail_opacity": "0.18",
         "tick": "#30363D",
         # Electric Indigo -> Cyber Cyan -> Neon Mint -> Solar Amber -> Hot Orange -> Electric Magenta
         "gradient": [
@@ -70,7 +72,6 @@ THEMES: dict[str, dict[str, Any]] = {
         ],
     },
     "light": {
-        "bg": "#FFFFFF",
         "border": "#D0D7DE",
         "screw_stroke": "#D8DEE4",
         "rail": "#EAEEF2",
@@ -83,6 +84,9 @@ THEMES: dict[str, dict[str, Any]] = {
         "text_muted": "#6E7781",
         "led_online": "#0095E8",
         "peak_cap": "#E01875",
+        "scan_line": "#0095E8",
+        "scan_trail": "#0095E8",
+        "scan_trail_opacity": "0.14",
         "tick": "#C5CED6",
         # High-contrast daylight synth spectrum
         "gradient": [
@@ -250,7 +254,6 @@ def render_svg(summary: dict[str, Any], theme_name: str) -> str:
     peak_week: int = summary["peak_week"]
     active_days: int = summary["active_days"]
 
-    # Tall mastering-deck layout (840 x 256)
     svg_h = 256
     bay_x = 28
     bay_y = 46
@@ -266,7 +269,6 @@ def render_svg(summary: dict[str, Any], theme_name: str) -> str:
     seg_step = seg_h + seg_gap  # 8.8px -> 16 segs = 138.2px tall
     base_y = 207.2  # bottom of segment 0 -> top of seg 15 = 69.0
 
-    # Pre-sample the 16 vibrant vertical gradient colors
     seg_colors = [
         sample_gradient(t["gradient"], s / (max_segs - 1))
         for s in range(max_segs)
@@ -287,21 +289,36 @@ def render_svg(summary: dict[str, Any], theme_name: str) -> str:
         f'    <linearGradient id="vu-legend-{theme_name}" x1="0%" y1="0%" x2="100%" y2="0%">',
         legend_stops,
         "    </linearGradient>",
+        f'    <radialGradient id="vu-led-glow-{theme_name}" cx="50%" cy="50%" r="50%">',
+        f'      <stop offset="0%" stop-color="{t["led_online"]}" stop-opacity="0.72"/>',
+        f'      <stop offset="100%" stop-color="{t["led_online"]}" stop-opacity="0"/>',
+        "    </radialGradient>",
+        f'    <linearGradient id="vu-scan-grad-{theme_name}" x1="0%" y1="0%" x2="100%" y2="0%">',
+        f'      <stop offset="0%" stop-color="{t["scan_trail"]}" stop-opacity="0"/>',
+        f'      <stop offset="100%" stop-color="{t["scan_trail"]}" stop-opacity="{t["scan_trail_opacity"]}"/>',
+        "    </linearGradient>",
+        f'    <clipPath id="vu-bay-clip-{theme_name}">',
+        f'      <rect x="{bay_x + 1}" y="{bay_y + 1}" width="{bay_w - 2}" height="{bay_h - 2}" rx="5"/>',
+        "    </clipPath>",
         "  </defs>",
         "",
-        "  <!-- Native GitHub Canvas Chassis -->",
-        f'  <rect x="0.5" y="0.5" width="839" height="{svg_h - 1}" rx="10" fill="{t["bg"]}" stroke="{t["border"]}"/>',
+        "  <!-- Transparent Chassis for seamless GitHub Dark / Dimmed / Light blending -->",
+        f'  <rect x="0.5" y="0.5" width="839" height="{svg_h - 1}" rx="10" fill="none" stroke="{t["border"]}"/>',
         "",
         "  <!-- Corner Chassis Micro-Screws -->",
-        f'  <g stroke="{t["screw_stroke"]}" stroke-width="1">',
-        f'    <circle cx="13" cy="13" r="3" fill="{t["bg"]}"/><line x1="11.2" y1="11.2" x2="14.8" y2="14.8"/>',
-        f'    <circle cx="827" cy="13" r="3" fill="{t["bg"]}"/><line x1="825.2" y1="14.8" x2="828.8" y2="11.2"/>',
-        f'    <circle cx="13" cy="{svg_h - 13}" r="3" fill="{t["bg"]}"/><line x1="11.2" y1="{svg_h - 11.2}" x2="14.8" y2="{svg_h - 14.8}"/>',
-        f'    <circle cx="827" cy="{svg_h - 13}" r="3" fill="{t["bg"]}"/><line x1="825.2" y1="{svg_h - 14.8}" x2="828.8" y2="{svg_h - 11.2}"/>',
+        f'  <g stroke="{t["screw_stroke"]}" stroke-width="1" fill="none">',
+        '    <circle cx="13" cy="13" r="3"/><line x1="11.2" y1="11.2" x2="14.8" y2="14.8"/>',
+        '    <circle cx="827" cy="13" r="3"/><line x1="825.2" y1="14.8" x2="828.8" y2="11.2"/>',
+        f'    <circle cx="13" cy="{svg_h - 13}" r="3"/><line x1="11.2" y1="{svg_h - 11.2}" x2="14.8" y2="{svg_h - 14.8}"/>',
+        f'    <circle cx="827" cy="{svg_h - 13}" r="3"/><line x1="825.2" y1="{svg_h - 14.8}" x2="828.8" y2="{svg_h - 11.2}"/>',
         "  </g>",
         "",
-        "  <!-- Top Telemetry Rail -->",
+        "  <!-- Top Telemetry Rail with breathing status LED -->",
         f'  <line x1="28" y1="38" x2="812" y2="38" stroke="{t["rail"]}" stroke-width="1"/>',
+        f'  <circle cx="34" cy="21" r="8.5" fill="url(#vu-led-glow-{theme_name})">',
+        '    <animate attributeName="r" values="6.5;11;6.5" dur="2.4s" repeatCount="indefinite"/>',
+        '    <animate attributeName="opacity" values="0.4;0.95;0.4" dur="2.4s" repeatCount="indefinite"/>',
+        "  </circle>",
         f'  <circle cx="34" cy="21" r="3.4" fill="{t["led_online"]}"/>',
         f'  <text x="46" y="24.5" fill="{t["text_primary"]}" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" letter-spacing="1.2">VU-52 // ANNUAL COMMIT SPECTRUM</text>',
         f'  <rect x="290" y="19" width="54" height="4" rx="2" fill="url(#vu-legend-{theme_name})"/>',
@@ -311,7 +328,6 @@ def render_svg(summary: dict[str, Any], theme_name: str) -> str:
         f'  <rect x="{bay_x}" y="{bay_y}" width="{bay_w}" height="{bay_h}" rx="6" fill="url(#vu-bay-{theme_name})" stroke="{t["bay_stroke"]}" stroke-width="1"/>',
     ]
 
-    # 5 crisp horizontal level guide lines across the taller spectrum bay
     y_peak_line = round(base_y - 15 * seg_step - seg_h, 1)  # 69.0
     y_75_line = round(base_y - 11 * seg_step - seg_h, 1)    # 104.2
     y_50_line = round(base_y - 7 * seg_step - seg_h, 1)     # 139.4
@@ -334,34 +350,69 @@ def render_svg(summary: dict[str, Any], theme_name: str) -> str:
         f'    <text x="56" y="{y_zero_line}">0</text>',
         "  </g>",
         "",
-        "  <!-- 52-Week 16-Segment Vibrant Gradient LED Bars -->",
+        "  <!-- 52-Week 16-Segment Vibrant Gradient LED Bars with Live Shimmer -->",
         "  <g>",
     ])
 
     for w_idx, count in enumerate(weekly_totals):
         x = start_x + w_idx * col_pitch
         lit = commits_to_segments(count, peak_week, max_segs)
+        phase = (w_idx * 0.14) % 2.8
 
         for seg in range(max_segs):
             y = round(base_y - (seg + 1) * seg_h - seg * seg_gap, 1)
             if seg < lit:
                 color = seg_colors[seg]
-                # Slightly luminous crescendo toward the top of each bar
-                opacity = "0.96" if seg == lit - 1 else "0.88"
-                lines.append(
-                    f'    <rect x="{x}" y="{y}" width="{col_w}" height="{seg_h}" rx="1.4" fill="{color}" fill-opacity="{opacity}"/>'
-                )
+                if seg == lit - 1:
+                    # Top active LED dances subtly with a staggered harmonic wave across the 52 weeks
+                    lines.append(
+                        f'    <rect x="{x}" y="{y}" width="{col_w}" height="{seg_h}" rx="1.4" fill="{color}">'
+                        f'<animate attributeName="opacity" values="1;0.38;1" dur="2.2s" begin="{phase:.2f}s" repeatCount="indefinite"/>'
+                        "</rect>"
+                    )
+                elif seg == lit - 2 and lit >= 5:
+                    # Subtle secondary harmonic shimmer just under the tip
+                    lines.append(
+                        f'    <rect x="{x}" y="{y}" width="{col_w}" height="{seg_h}" rx="1.4" fill="{color}">'
+                        f'<animate attributeName="opacity" values="0.94;0.68;0.94" dur="2.2s" begin="{phase + 0.18:.2f}s" repeatCount="indefinite"/>'
+                        "</rect>"
+                    )
+                else:
+                    lines.append(
+                        f'    <rect x="{x}" y="{y}" width="{col_w}" height="{seg_h}" rx="1.4" fill="{color}" fill-opacity="0.88"/>'
+                    )
             else:
                 lines.append(
                     f'    <rect x="{x}" y="{y}" width="{col_w}" height="{seg_h}" rx="1.4" fill="{t["slot_off"]}"/>'
                 )
 
-        # Dedicated Neon Magenta Peak-Hold LED rail cleanly above high-output weeks (lit >= 13)
+        # Dedicated pulsing & floating Neon Magenta Peak-Hold LED rail above high-output weeks (lit >= 13)
         if lit >= 13:
             lines.append(
-                f'    <rect x="{x}" y="55.5" width="{col_w}" height="2.8" rx="1" fill="{t["peak_cap"]}"/>'
+                f'    <rect x="{x}" y="55.5" width="{col_w}" height="2.8" rx="1" fill="{t["peak_cap"]}">'
+                f'<animate attributeName="y" values="55.5;53.4;55.5" dur="2.0s" begin="{phase:.2f}s" repeatCount="indefinite"/>'
+                f'<animate attributeName="opacity" values="1;0.45;1" dur="2.0s" begin="{phase:.2f}s" repeatCount="indefinite"/>'
+                "</rect>"
             )
 
+    lines.append("  </g>")
+    lines.append("")
+    lines.append("  <!-- Gliding Tape-Head Playhead Scanner Beam across all 52 weeks -->")
+    lines.append(f'  <g clip-path="url(#vu-bay-clip-{theme_name})">')
+    lines.append("    <g>")
+    lines.append(
+        '      <animateTransform attributeName="transform" type="translate" from="26 0" to="796 0" dur="9s" repeatCount="indefinite"/>'
+    )
+    lines.append(
+        f'      <rect x="0" y="{bay_y + 1}" width="38" height="{bay_h - 2}" fill="url(#vu-scan-grad-{theme_name})"/>'
+    )
+    lines.append(
+        f'      <line x1="38" y1="{bay_y + 2}" x2="38" y2="{bay_y + bay_h - 2}" stroke="{t["scan_line"]}" stroke-opacity="0.72" stroke-width="1.4"/>'
+    )
+    lines.append(
+        f'      <circle cx="38" cy="{bay_y + bay_h - 5}" r="2.2" fill="{t["peak_cap"]}"/>'
+    )
+    lines.append("    </g>")
     lines.append("  </g>")
     lines.append("")
     lines.append("  <!-- Bottom Month Scale Ruler -->")
@@ -390,7 +441,7 @@ def render_svg(summary: dict[str, Any], theme_name: str) -> str:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Generate 52-week vibrant VU spectrum SVGs.")
+    parser = argparse.ArgumentParser(description="Generate animated 52-week vibrant VU spectrum SVGs.")
     parser.add_argument("--user", default=os.environ.get("GITHUB_REPOSITORY_OWNER", "Liubailu-code"))
     parser.add_argument("--out-dir", default="dist")
     parser.add_argument("--demo", action="store_true", help="Use deterministic demo data (no API call)")
