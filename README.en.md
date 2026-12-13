@@ -35,6 +35,6 @@ Infra & Web    FastAPI · Temporal · OpenTelemetry · Docker · Next.js · uv
 ```
 
 <div align="center">
-  <img alt="52-Week Contribution Spectrum" src="https://raw.githubusercontent.com/Liubailu-code/Liubailu-code/output/contribution-spectrum-dark.svg#gh-dark-mode-only" width="100%" />
-  <img alt="52-Week Contribution Spectrum" src="https://raw.githubusercontent.com/Liubailu-code/Liubailu-code/output/contribution-spectrum-light.svg#gh-light-mode-only" width="100%" />
+  <img alt="12-Month Acoustic Ripples" src="https://raw.githubusercontent.com/Liubailu-code/Liubailu-code/output/contribution-ripples-dark.svg#gh-dark-mode-only" width="100%" />
+  <img alt="12-Month Acoustic Ripples" src="https://raw.githubusercontent.com/Liubailu-code/Liubailu-code/output/contribution-ripples-light.svg#gh-light-mode-only" width="100%" />
 </div>

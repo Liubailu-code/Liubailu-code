@@ -14,9 +14,9 @@
       <stop offset="100%" stop-color="#E8562A" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="dark-wave-grad" x1="620" y1="83" x2="720" y2="83" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#00C2FF"/>
-      <stop offset="50%" stop-color="#24F0A8"/>
-      <stop offset="100%" stop-color="#E8562A"/>
+      <stop offset="0%" stop-color="#A67C52"/>
+      <stop offset="55%" stop-color="#E0B47B"/>
+      <stop offset="100%" stop-color="#F28A38"/>
     </linearGradient>
     <clipPath id="dark-scope-clip">
       <rect x="622" y="70" width="96" height="26" rx="2"/>
@@ -137,17 +137,17 @@
         <animateTransform attributeName="transform" type="translate" from="0 0" to="-96 0" dur="3.2s" repeatCount="indefinite"/>
         <!-- Seamless 96px-period repeating oscilloscope waveform -->
         <path d="M622 83 L630 83 L635 76 L641 90 L647 73 L653 92 L659 78 L665 86 L671 74 L677 89 L683 79 L689 85 L695 83 L718 83 L726 83 L731 76 L737 90 L743 73 L749 92 L755 78 L761 86 L767 74 L773 89 L779 79 L785 85 L791 83 L814 83" stroke="url(#dark-wave-grad)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-        <circle cx="647" cy="73" r="1.8" fill="#FF2E88"/>
-        <circle cx="671" cy="74" r="1.8" fill="#E8562A"/>
-        <circle cx="743" cy="73" r="1.8" fill="#FF2E88"/>
-        <circle cx="767" cy="74" r="1.8" fill="#E8562A"/>
+        <circle cx="647" cy="73" r="1.8" fill="#F28A38"/>
+        <circle cx="671" cy="74" r="1.8" fill="#E0B47B"/>
+        <circle cx="743" cy="73" r="1.8" fill="#F28A38"/>
+        <circle cx="767" cy="74" r="1.8" fill="#E0B47B"/>
       </g>
     </g>
 
     <!-- Window bottom micro-engraving with pulsing RUN LED -->
     <text x="620" y="111" fill="#6E7681" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.5" letter-spacing="0.9">SIDE A · C-90</text>
-    <circle cx="696" cy="108" r="2.2" fill="#24F0A8">
-      <animate attributeName="opacity" values="1;0.3;1" dur="1.5s" repeatCount="indefinite"/>
+    <circle cx="696" cy="108" r="2.2" fill="#E0A458">
+      <animate attributeName="opacity" values="1;0.3;1" dur="1.6s" repeatCount="indefinite"/>
     </circle>
     <text x="720" y="111" text-anchor="end" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.5" letter-spacing="0.8">RUN</text>
   </g>
@@ -169,24 +169,21 @@
       <rect x="119" y="1.5" width="14" height="4.5" rx="1"/>
       <rect x="136" y="1.5" width="14" height="4.5" rx="1"/>
     </g>
-    <!-- Live vibrant gradient dancing LEDs -->
-    <rect x="0" y="1.5" width="14" height="4.5" rx="1" fill="#4B6BFF" fill-opacity="0.9"/>
-    <rect x="17" y="1.5" width="14" height="4.5" rx="1" fill="#00C2FF" fill-opacity="0.9"/>
-    <rect x="34" y="1.5" width="14" height="4.5" rx="1" fill="#18D9D6" fill-opacity="0.9"/>
-    <rect x="51" y="1.5" width="14" height="4.5" rx="1" fill="#24F0A8" fill-opacity="0.9">
-      <animate attributeName="opacity" values="0.95;0.45;0.95;0.95;0.95" dur="1.8s" repeatCount="indefinite"/>
+    <!-- Restrained Warm Film Amber dancing LEDs -->
+    <rect x="0" y="1.5" width="14" height="4.5" rx="1" fill="#7D6247" fill-opacity="0.85"/>
+    <rect x="17" y="1.5" width="14" height="4.5" rx="1" fill="#9E774F" fill-opacity="0.9"/>
+    <rect x="34" y="1.5" width="14" height="4.5" rx="1" fill="#BE905F" fill-opacity="0.92"/>
+    <rect x="51" y="1.5" width="14" height="4.5" rx="1" fill="#D9AB73" fill-opacity="0.95">
+      <animate attributeName="opacity" values="0.95;0.5;0.95;0.95;0.95" dur="1.9s" repeatCount="indefinite"/>
     </rect>
-    <rect x="68" y="1.5" width="14" height="4.5" rx="1" fill="#FFC947">
-      <animate attributeName="opacity" values="0.95;0.95;0.2;0.95;0.85" dur="1.5s" repeatCount="indefinite"/>
+    <rect x="68" y="1.5" width="14" height="4.5" rx="1" fill="#E0B47B">
+      <animate attributeName="opacity" values="0.95;0.95;0.22;0.95;0.85" dur="1.6s" repeatCount="indefinite"/>
     </rect>
-    <rect x="85" y="1.5" width="14" height="4.5" rx="1" fill="#FF6432">
-      <animate attributeName="opacity" values="0.95;0.15;0.95;0.15;0.9" dur="1.3s" repeatCount="indefinite"/>
+    <rect x="85" y="1.5" width="14" height="4.5" rx="1" fill="#F28A38">
+      <animate attributeName="opacity" values="0.92;0.15;0.92;0.15;0.88" dur="1.4s" repeatCount="indefinite"/>
     </rect>
-    <rect x="102" y="1.5" width="14" height="4.5" rx="1" fill="#FF4060">
-      <animate attributeName="opacity" values="0.1;0.95;0.1;0.85;0.1" dur="1.7s" repeatCount="indefinite"/>
-    </rect>
-    <rect x="119" y="1.5" width="14" height="4.5" rx="1" fill="#FF2E88">
-      <animate attributeName="opacity" values="0;0;0.95;0;0" dur="2.3s" repeatCount="indefinite"/>
+    <rect x="102" y="1.5" width="14" height="4.5" rx="1" fill="#E8562A">
+      <animate attributeName="opacity" values="0;0.92;0;0.85;0" dur="2.1s" repeatCount="indefinite"/>
     </rect>
   </g>
 </svg>
