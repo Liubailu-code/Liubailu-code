@@ -1,6 +1,5 @@
 <div align="center">
-  <img alt="Liubailu-code — AI Agent and Systems Engineering" src="./assets/banner-dark.svg#gh-dark-mode-only" width="100%" />
-  <img alt="Liubailu-code — AI Agent and Systems Engineering" src="./assets/banner-light.svg#gh-light-mode-only" width="100%" />
+  <img alt="Liubailu-code — AI Agent and Systems Engineering" src="./assets/banner.svg" width="100%" />
 </div>
 
 <br />
@@ -35,6 +34,5 @@ Infra & Web    FastAPI · Temporal · OpenTelemetry · Docker · Next.js · uv
 ```
 
 <div align="center">
-  <img alt="12-Month Acoustic Ripples" src="https://raw.githubusercontent.com/Liubailu-code/Liubailu-code/output/contribution-ripples-dark.svg#gh-dark-mode-only" width="100%" />
-  <img alt="12-Month Acoustic Ripples" src="https://raw.githubusercontent.com/Liubailu-code/Liubailu-code/output/contribution-ripples-light.svg#gh-light-mode-only" width="100%" />
+  <img alt="12-Month Acoustic Ripples" src="https://raw.githubusercontent.com/Liubailu-code/Liubailu-code/output/contribution-ripples.svg" width="100%" />
 </div>

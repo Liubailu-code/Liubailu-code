@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Generate dark & light animated 12-Month Acoustic Ripples SVGs (Warm Film Amber) from GitHub contributions.
+"""Generate unified Warm Film Amber Obsidian 12-Month Acoustic Ripples SVG from GitHub contributions.
 
 Zero external dependencies (Python 3 standard library only).
-Supports live GitHub GraphQL fetch via GH_CONTRIB_TOKEN / GITHUB_TOKEN, or --demo for local preview.
+Uses a solid warm obsidian hardware chassis (#161412 -> #0E0D0C) matching assets/banner.svg,
+ensuring rich, consistent rendering on GitHub Dark, Dimmed, Light, and Dark-Reader browsers.
 """
 
 from __future__ import annotations
@@ -44,41 +45,25 @@ MONTH_ABBR = [
     "JUL", "AUG", "SEP", "OCT", "NOV", "DEC",
 ]
 
-THEMES: dict[str, dict[str, Any]] = {
-    "dark": {
-        "border": "#30363D",
-        "screw": "#21262D",
-        "rail": "#21262D",
-        "bay_top": "#11141A",
-        "bay_bot": "#090B10",
-        "bay_stroke": "#242933",
-        "grid": "#1B2028",
-        "text_primary": "#9E968C",
-        "text_strong": "#F0EAE1",
-        "text_muted": "#756E66",
-        "tick": "#333842",
-        # Warm Film Amber — vintage tube glow & analog tape warmth
-        "stops": [(0.0, "#544639"), (0.55, "#A67C52"), (1.0, "#E0B47B")],
-        "peak": "#F28A38",
-        "led": "#E0A458",
-    },
-    "light": {
-        "border": "#D0D7DE",
-        "screw": "#D8DEE4",
-        "rail": "#EAEEF2",
-        "bay_top": "#F8F7F4",
-        "bay_bot": "#F0EDE7",
-        "bay_stroke": "#DED9D0",
-        "grid": "#E4DFD6",
-        "text_primary": "#5C554D",
-        "text_strong": "#1F1D1A",
-        "text_muted": "#7A7268",
-        "tick": "#CBC4B8",
-        # Daylight Warm Paper & Amber Ink
-        "stops": [(0.0, "#BEB0A1"), (0.55, "#8F6741"), (1.0, "#6A4423")],
-        "peak": "#D46422",
-        "led": "#B86B2B",
-    },
+PALETTE: dict[str, Any] = {
+    "chassis_top": "#161412",
+    "chassis_bot": "#0E0D0C",
+    "border": "#322B24",
+    "screw_stroke": "#2C251F",
+    "screw_fill": "#12100E",
+    "rail": "#26211C",
+    "bay_top": "#191512",
+    "bay_bot": "#0B0908",
+    "bay_stroke": "#383028",
+    "grid": "#241E18",
+    "text_primary": "#A89C8E",
+    "text_strong": "#F3ECE1",
+    "text_muted": "#7D7266",
+    "tick": "#3D342B",
+    # Warm Film Amber scale: Deep Umber -> Warm Bronze -> Soft Gold -> Amber Orange Peak
+    "stops": [(0.0, "#6E553D"), (0.52, "#B38556"), (1.0, "#E0B47B")],
+    "peak": "#F28A38",
+    "led": "#E0A458",
 }
 
 
@@ -159,7 +144,6 @@ def summarize_trailing_12_months(days: list[dict[str, Any]]) -> dict[str, Any]:
         today = dt.date.today()
         end_year, end_month = today.year, today.month
 
-    # Build exact chronological trailing 12-month keys
     keys: list[tuple[int, int]] = []
     y, m = end_year, end_month
     for _ in range(12):
@@ -216,8 +200,8 @@ def build_demo_summary() -> dict[str, Any]:
     }
 
 
-def render_svg(summary: dict[str, Any], theme_name: str) -> str:
-    t = THEMES[theme_name]
+def render_svg(summary: dict[str, Any]) -> str:
+    t = PALETTE
     months: list[dict[str, Any]] = summary["months"]
     total: int = summary["total"]
     peak_label: str = summary["peak_label"]
@@ -227,7 +211,7 @@ def render_svg(summary: dict[str, Any], theme_name: str) -> str:
     bay_top = 46
     bay_h = 174
     mid_y = bay_top + bay_h / 2  # 133.0
-    uid = f"rp-amber-{theme_name}"
+    uid = "rp-obsidian"
 
     stats_text = (
         f"TOTAL {total} · PEAK {peak_label} ({peak}) · 12M FIELD"
@@ -238,12 +222,16 @@ def render_svg(summary: dict[str, Any], theme_name: str) -> str:
     lines: list[str] = [
         f'<svg width="840" height="{svg_h}" viewBox="0 0 840 {svg_h}" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="12-Month Acoustic Ripples — {total} commits">',
         "  <defs>",
+        f'    <linearGradient id="{uid}-chassis" x1="420" y1="0" x2="420" y2="{svg_h}" gradientUnits="userSpaceOnUse">',
+        f'      <stop offset="0%" stop-color="{t["chassis_top"]}"/>',
+        f'      <stop offset="100%" stop-color="{t["chassis_bot"]}"/>',
+        "    </linearGradient>",
         f'    <linearGradient id="{uid}-bay" x1="420" y1="46" x2="420" y2="220" gradientUnits="userSpaceOnUse">',
         f'      <stop offset="0%" stop-color="{t["bay_top"]}"/>',
         f'      <stop offset="100%" stop-color="{t["bay_bot"]}"/>',
         "    </linearGradient>",
         f'    <radialGradient id="{uid}-led" cx="50%" cy="50%" r="50%">',
-        f'      <stop offset="0%" stop-color="{t["led"]}" stop-opacity="0.62"/>',
+        f'      <stop offset="0%" stop-color="{t["led"]}" stop-opacity="0.68"/>',
         f'      <stop offset="100%" stop-color="{t["led"]}" stop-opacity="0"/>',
         "    </radialGradient>",
         f'    <clipPath id="{uid}-clip">',
@@ -251,11 +239,11 @@ def render_svg(summary: dict[str, Any], theme_name: str) -> str:
         "    </clipPath>",
         "  </defs>",
         "",
-        "  <!-- Transparent Chassis for seamless GitHub Dark / Dimmed / Light blending -->",
-        f'  <rect x="0.5" y="0.5" width="839" height="{svg_h - 1}" rx="10" fill="none" stroke="{t["border"]}"/>',
+        "  <!-- Unified Warm Obsidian Anodized Chassis -->",
+        f'  <rect x="0.5" y="0.5" width="839" height="{svg_h - 1}" rx="10" fill="url(#{uid}-chassis)" stroke="{t["border"]}"/>',
         "",
         "  <!-- Corner Chassis Micro-Screws -->",
-        f'  <g stroke="{t["screw"]}" stroke-width="1" fill="none">',
+        f'  <g stroke="{t["screw_stroke"]}" stroke-width="1" fill="{t["screw_fill"]}">',
         '    <circle cx="13" cy="13" r="3"/><line x1="11.2" y1="11.2" x2="14.8" y2="14.8"/>',
         '    <circle cx="827" cy="13" r="3"/><line x1="825.2" y1="14.8" x2="828.8" y2="11.2"/>',
         f'    <circle cx="13" cy="{svg_h - 13}" r="3"/><line x1="11.2" y1="{svg_h - 11.2}" x2="14.8" y2="{svg_h - 14.8}"/>',
@@ -265,8 +253,8 @@ def render_svg(summary: dict[str, Any], theme_name: str) -> str:
         "  <!-- Top Telemetry Rail -->",
         f'  <line x1="28" y1="38" x2="812" y2="38" stroke="{t["rail"]}" stroke-width="1"/>',
         f'  <circle cx="34" cy="21" r="8" fill="url(#{uid}-led)">',
-        '    <animate attributeName="r" values="6;10;6" dur="2.8s" repeatCount="indefinite"/>',
-        '    <animate attributeName="opacity" values="0.35;0.88;0.35" dur="2.8s" repeatCount="indefinite"/>',
+        '    <animate attributeName="r" values="6;10.5;6" dur="2.8s" repeatCount="indefinite"/>',
+        '    <animate attributeName="opacity" values="0.38;0.9;0.38" dur="2.8s" repeatCount="indefinite"/>',
         "  </circle>",
         f'  <circle cx="34" cy="21" r="3.2" fill="{t["led"]}"/>',
         f'  <text x="46" y="24.5" fill="{t["text_primary"]}" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" letter-spacing="1.2">RP-12 // 12-MONTH ACOUSTIC RIPPLES</text>',
@@ -284,7 +272,6 @@ def render_svg(summary: dict[str, Any], theme_name: str) -> str:
         f'  <g clip-path="url(#{uid}-clip)">',
     ]
 
-    # Graceful scattered water-surface wave centers across 12 months
     y_offsets = [-28, 22, -34, 18, 30, -22, -32, 26, -18, 12, -26, 20]
     centers: list[tuple[float, float, dict[str, Any], float, str, bool]] = []
 
@@ -297,57 +284,53 @@ def render_svg(summary: dict[str, Any], theme_name: str) -> str:
         color = t["peak"] if is_peak else sample_gradient(t["stops"], min(1.0, ratio / 0.85))
         centers.append((cx, cy, m, ratio, color, is_peak))
 
-    # Subtle harmonic path connecting the 12 centers
     pts = " ".join(f"{cx:.1f},{cy:.1f}" for cx, cy, _, _, _, _ in centers)
     lines.append(f'    <polyline points="{pts}" fill="none" stroke="{t["grid"]}" stroke-width="1" stroke-dasharray="3 4"/>')
 
     for idx, (cx, cy, m, ratio, color, is_peak) in enumerate(centers):
         count = m["commits"]
         if count <= 0:
-            # Quiet zero-commit month: delicate dormant mark
-            lines.append(f'    <circle cx="{cx:.1f}" cy="{cy:.1f}" r="2.2" fill="{t["stops"][0][1]}" fill-opacity="0.55"/>')
+            # Subtle ambient standby ripple on quiet months so the 12-month field feels continuous
+            lines.append(f'    <circle cx="{cx:.1f}" cy="{cy:.1f}" r="10" fill="none" stroke="#4D3C2C" stroke-opacity="0.28" stroke-width="0.8"/>')
+            lines.append(f'    <circle cx="{cx:.1f}" cy="{cy:.1f}" r="2.2" fill="#6E553D" fill-opacity="0.65"/>')
             lines.append(
                 f'    <line x1="{cx:.1f}" y1="{cy + 5:.1f}" x2="{cx:.1f}" y2="{bay_top + bay_h:.1f}" stroke="{t["grid"]}" stroke-width="0.7" stroke-dasharray="2 3"/>'
             )
             continue
 
-        max_r = round(20 + math.pow(ratio, 0.82) * 54, 1)  # 20px .. 74px
-        core_r = round(2.8 + ratio * 3.0, 1)
-        num_rings = 2 if ratio < 0.45 else (3 if ratio < 0.78 else 4)
-        dur = round(4.6 - ratio * 0.8, 2)
+        max_r = round(22 + math.pow(ratio, 0.78) * 54, 1)  # 22px .. 76px
+        core_r = round(3.0 + ratio * 3.0, 1)
+        num_rings = 2 if ratio < 0.4 else (3 if ratio < 0.75 else 4)
+        dur = round(4.6 - ratio * 0.85, 2)
 
-        # Delicate static resonance rings for immediate legibility even on static snapshots
         lines.append(
-            f'    <circle cx="{cx:.1f}" cy="{cy:.1f}" r="{max_r * 0.72:.1f}" fill="{color}" fill-opacity="0.045" stroke="{color}" stroke-opacity="0.2" stroke-width="0.8"/>'
+            f'    <circle cx="{cx:.1f}" cy="{cy:.1f}" r="{max_r * 0.72:.1f}" fill="{color}" fill-opacity="0.055" stroke="{color}" stroke-opacity="0.24" stroke-width="0.85"/>'
         )
         lines.append(
-            f'    <circle cx="{cx:.1f}" cy="{cy:.1f}" r="{max_r * 0.40:.1f}" fill="none" stroke="{color}" stroke-opacity="0.3" stroke-width="1"/>'
+            f'    <circle cx="{cx:.1f}" cy="{cy:.1f}" r="{max_r * 0.40:.1f}" fill="none" stroke="{color}" stroke-opacity="0.34" stroke-width="1"/>'
         )
 
-        # Animated concentric outward-propagating wave rings
         for r_i in range(num_rings):
             delay = round(((idx * 0.37) + (r_i * (dur / num_rings))) % dur, 2)
-            sw = "1.5" if is_peak else "1.15"
+            sw = "1.55" if is_peak else "1.2"
             lines.append(f'    <circle cx="{cx:.1f}" cy="{cy:.1f}" r="{core_r}" fill="none" stroke="{color}" stroke-width="{sw}">')
             lines.append(f'      <animate attributeName="r" from="{core_r}" to="{max_r}" dur="{dur}s" begin="-{delay}s" repeatCount="indefinite"/>')
-            lines.append(f'      <animate attributeName="stroke-opacity" values="0.82;0.38;0" dur="{dur}s" begin="-{delay}s" repeatCount="indefinite"/>')
+            lines.append(f'      <animate attributeName="stroke-opacity" values="0.88;0.42;0" dur="{dur}s" begin="-{delay}s" repeatCount="indefinite"/>')
             lines.append("    </circle>")
 
-        # Fine vertical alignment guide down to month axis
         lines.append(
-            f'    <line x1="{cx:.1f}" y1="{cy + core_r + 3:.1f}" x2="{cx:.1f}" y2="{bay_top + bay_h:.1f}" stroke="{color}" stroke-opacity="0.18" stroke-width="0.8" stroke-dasharray="2 3"/>'
+            f'    <line x1="{cx:.1f}" y1="{cy + core_r + 3:.1f}" x2="{cx:.1f}" y2="{bay_top + bay_h:.1f}" stroke="{color}" stroke-opacity="0.2" stroke-width="0.8" stroke-dasharray="2 3"/>'
         )
 
-        # Warm glowing breathing core
-        lines.append(f'    <circle cx="{cx:.1f}" cy="{cy:.1f}" r="{core_r + 2.8:.1f}" fill="{color}" fill-opacity="0.22">')
-        lines.append(f'      <animate attributeName="r" values="{core_r + 1.5:.1f};{core_r + 4.3:.1f};{core_r + 1.5:.1f}" dur="2.6s" begin="-{idx * 0.2:.1f}s" repeatCount="indefinite"/>')
+        lines.append(f'    <circle cx="{cx:.1f}" cy="{cy:.1f}" r="{core_r + 3.0:.1f}" fill="{color}" fill-opacity="0.24">')
+        lines.append(f'      <animate attributeName="r" values="{core_r + 1.5:.1f};{core_r + 4.5:.1f};{core_r + 1.5:.1f}" dur="2.6s" begin="-{idx * 0.2:.1f}s" repeatCount="indefinite"/>')
         lines.append("    </circle>")
         lines.append(f'    <circle cx="{cx:.1f}" cy="{cy:.1f}" r="{core_r}" fill="{color}"/>')
 
-        # Commit readout above peak months
-        if is_peak:
+        # Show commit readout for active peak / notable months
+        if is_peak or ratio >= 0.45:
             lines.append(
-                f'    <text x="{cx:.1f}" y="{cy - core_r - 7:.1f}" text-anchor="middle" fill="{t["text_strong"]}" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.5" font-weight="600">{count}</text>'
+                f'    <text x="{cx:.1f}" y="{cy - core_r - 7:.1f}" text-anchor="middle" fill="{t["text_strong"] if is_peak else t["text_primary"]}" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.5" font-weight="{"600" if is_peak else "500"}">{count}</text>'
             )
 
     lines.append("  </g>")
@@ -360,8 +343,8 @@ def render_svg(summary: dict[str, Any], theme_name: str) -> str:
     lines.append(
         '  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.5" letter-spacing="0.8" text-anchor="middle">'
     )
-    for cx, _, m, _, _, is_peak in centers:
-        fill = t["peak"] if is_peak else t["text_muted"]
+    for cx, _, m, ratio, _, is_peak in centers:
+        fill = t["peak"] if is_peak else (t["text_primary"] if m["commits"] > 0 else t["text_muted"])
         lines.append(f'    <text x="{cx:.1f}" y="{svg_h - 13}" fill="{fill}">{m["label"]}</text>')
     lines.append("  </g>")
     lines.append("</svg>")
@@ -369,7 +352,7 @@ def render_svg(summary: dict[str, Any], theme_name: str) -> str:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Generate 12-Month Warm Film Amber Acoustic Ripples SVGs.")
+    parser = argparse.ArgumentParser(description="Generate unified Warm Film Amber 12-Month Acoustic Ripples SVG.")
     parser.add_argument("--user", default=os.environ.get("GITHUB_REPOSITORY_OWNER", "Liubailu-code"))
     parser.add_argument("--out-dir", default="dist")
     parser.add_argument("--demo", action="store_true", help="Use deterministic demo data (no API call)")
@@ -388,12 +371,10 @@ def main() -> int:
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    for theme_name in ("dark", "light"):
-        svg = render_svg(summary, theme_name)
-        out_path = out_dir / f"contribution-ripples-{theme_name}.svg"
-        out_path.write_text(svg, encoding="utf-8")
-        print(f"Wrote {out_path} ({summary['total']} commits, peak {summary['peak_label']}={summary['peak_commits']})")
-
+    svg = render_svg(summary)
+    out_path = out_dir / "contribution-ripples.svg"
+    out_path.write_text(svg, encoding="utf-8")
+    print(f"Wrote {out_path} ({summary['total']} commits, peak {summary['peak_label']}={summary['peak_commits']})")
     return 0
 
 
