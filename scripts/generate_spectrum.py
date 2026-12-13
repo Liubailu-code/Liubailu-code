@@ -239,7 +239,7 @@ def summarize_weeks(weeks: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
-def commits_to_segments(count: int, peak: int, max_segments: int = 16) -> int:
+def commits_to_segments(count: int, peak: int, max_segments: int = 7) -> int:
     if count <= 0 or peak <= 0:
         return 0
     ratio = math.pow(count / peak, 0.72)
@@ -254,20 +254,20 @@ def render_svg(summary: dict[str, Any], theme_name: str) -> str:
     peak_week: int = summary["peak_week"]
     active_days: int = summary["active_days"]
 
-    svg_h = 256
+    svg_h = 244
     bay_x = 28
     bay_y = 46
     bay_w = 784
-    bay_h = 176
+    bay_h = 164
 
     start_x = 66
-    col_w = 9
-    col_pitch = 14  # 52 * 14 = 728px -> ends at x=789
-    max_segs = 16
-    seg_h = 6.2
-    seg_gap = 2.6
-    seg_step = seg_h + seg_gap  # 8.8px -> 16 segs = 138.2px tall
-    base_y = 207.2  # bottom of segment 0 -> top of seg 15 = 69.0
+    col_w = 10.5
+    col_pitch = 14  # 52 * 14 = 728px -> ends at x=790.5
+    max_segs = 7
+    seg_h = 14.5
+    seg_gap = 4.0
+    seg_step = seg_h + seg_gap  # 18.5px -> 7 chunky segs = 125.5px tall
+    base_y = 196.5  # bottom of segment 0 -> top of seg 6 = 71.0
 
     seg_colors = [
         sample_gradient(t["gradient"], s / (max_segs - 1))
@@ -328,29 +328,23 @@ def render_svg(summary: dict[str, Any], theme_name: str) -> str:
         f'  <rect x="{bay_x}" y="{bay_y}" width="{bay_w}" height="{bay_h}" rx="6" fill="url(#vu-bay-{theme_name})" stroke="{t["bay_stroke"]}" stroke-width="1"/>',
     ]
 
-    y_peak_line = round(base_y - 15 * seg_step - seg_h, 1)  # 69.0
-    y_75_line = round(base_y - 11 * seg_step - seg_h, 1)    # 104.2
-    y_50_line = round(base_y - 7 * seg_step - seg_h, 1)     # 139.4
-    y_25_line = round(base_y - 3 * seg_step - seg_h, 1)     # 174.6
-    y_zero_line = round(base_y, 1)                          # 207.2
+    y_peak_line = round(base_y - 6 * seg_step - seg_h, 1)  # 71.0
+    y_50_line = round(base_y - 3 * seg_step - seg_h, 1)    # 126.5
+    y_zero_line = round(base_y, 1)                         # 196.5
 
     lines.extend([
         f'  <g stroke="{t["grid"]}" stroke-width="0.75" stroke-dasharray="2 3">',
-        f'    <line x1="62" y1="{y_peak_line}" x2="796" y2="{y_peak_line}"/>',
-        f'    <line x1="62" y1="{y_75_line}" x2="796" y2="{y_75_line}"/>',
-        f'    <line x1="62" y1="{y_50_line}" x2="796" y2="{y_50_line}"/>',
-        f'    <line x1="62" y1="{y_25_line}" x2="796" y2="{y_25_line}"/>',
-        f'    <line x1="62" y1="{y_zero_line}" x2="796" y2="{y_zero_line}"/>',
+        f'    <line x1="62" y1="{y_peak_line}" x2="798" y2="{y_peak_line}"/>',
+        f'    <line x1="62" y1="{y_50_line}" x2="798" y2="{y_50_line}"/>',
+        f'    <line x1="62" y1="{y_zero_line}" x2="798" y2="{y_zero_line}"/>',
         "  </g>",
         f'  <g fill="{t["text_muted"]}" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8" letter-spacing="0.6" text-anchor="end">',
         f'    <text x="56" y="{y_peak_line + 3}">PEAK</text>',
-        f'    <text x="56" y="{y_75_line + 3}">75%</text>',
         f'    <text x="56" y="{y_50_line + 3}">50%</text>',
-        f'    <text x="56" y="{y_25_line + 3}">25%</text>',
         f'    <text x="56" y="{y_zero_line}">0</text>',
         "  </g>",
         "",
-        "  <!-- 52-Week 16-Segment Vibrant Gradient LED Bars with Live Shimmer -->",
+        "  <!-- 52-Week 7-Segment Chunky Vibrant Gradient LED Bars with Live Shimmer -->",
         "  <g>",
     ])
 
@@ -364,33 +358,31 @@ def render_svg(summary: dict[str, Any], theme_name: str) -> str:
             if seg < lit:
                 color = seg_colors[seg]
                 if seg == lit - 1:
-                    # Top active LED dances subtly with a staggered harmonic wave across the 52 weeks
                     lines.append(
-                        f'    <rect x="{x}" y="{y}" width="{col_w}" height="{seg_h}" rx="1.4" fill="{color}">'
-                        f'<animate attributeName="opacity" values="1;0.38;1" dur="2.2s" begin="{phase:.2f}s" repeatCount="indefinite"/>'
+                        f'    <rect x="{x}" y="{y}" width="{col_w}" height="{seg_h}" rx="2.2" fill="{color}">'
+                        f'<animate attributeName="opacity" values="1;0.42;1" dur="2.2s" begin="{phase:.2f}s" repeatCount="indefinite"/>'
                         "</rect>"
                     )
-                elif seg == lit - 2 and lit >= 5:
-                    # Subtle secondary harmonic shimmer just under the tip
+                elif seg == lit - 2 and lit >= 3:
                     lines.append(
-                        f'    <rect x="{x}" y="{y}" width="{col_w}" height="{seg_h}" rx="1.4" fill="{color}">'
-                        f'<animate attributeName="opacity" values="0.94;0.68;0.94" dur="2.2s" begin="{phase + 0.18:.2f}s" repeatCount="indefinite"/>'
+                        f'    <rect x="{x}" y="{y}" width="{col_w}" height="{seg_h}" rx="2.2" fill="{color}">'
+                        f'<animate attributeName="opacity" values="0.95;0.72;0.95" dur="2.2s" begin="{phase + 0.18:.2f}s" repeatCount="indefinite"/>'
                         "</rect>"
                     )
                 else:
                     lines.append(
-                        f'    <rect x="{x}" y="{y}" width="{col_w}" height="{seg_h}" rx="1.4" fill="{color}" fill-opacity="0.88"/>'
+                        f'    <rect x="{x}" y="{y}" width="{col_w}" height="{seg_h}" rx="2.2" fill="{color}" fill-opacity="0.9"/>'
                     )
             else:
                 lines.append(
-                    f'    <rect x="{x}" y="{y}" width="{col_w}" height="{seg_h}" rx="1.4" fill="{t["slot_off"]}"/>'
+                    f'    <rect x="{x}" y="{y}" width="{col_w}" height="{seg_h}" rx="2.2" fill="{t["slot_off"]}"/>'
                 )
 
-        # Dedicated pulsing & floating Neon Magenta Peak-Hold LED rail above high-output weeks (lit >= 13)
-        if lit >= 13:
+        # Dedicated pulsing & floating Neon Magenta Peak-Hold LED rail above high-output weeks (lit >= 6)
+        if lit >= 6:
             lines.append(
-                f'    <rect x="{x}" y="55.5" width="{col_w}" height="2.8" rx="1" fill="{t["peak_cap"]}">'
-                f'<animate attributeName="y" values="55.5;53.4;55.5" dur="2.0s" begin="{phase:.2f}s" repeatCount="indefinite"/>'
+                f'    <rect x="{x}" y="55.5" width="{col_w}" height="3.2" rx="1.2" fill="{t["peak_cap"]}">'
+                f'<animate attributeName="y" values="55.5;53.2;55.5" dur="2.0s" begin="{phase:.2f}s" repeatCount="indefinite"/>'
                 f'<animate attributeName="opacity" values="1;0.45;1" dur="2.0s" begin="{phase:.2f}s" repeatCount="indefinite"/>'
                 "</rect>"
             )
@@ -401,23 +393,23 @@ def render_svg(summary: dict[str, Any], theme_name: str) -> str:
     lines.append(f'  <g clip-path="url(#vu-bay-clip-{theme_name})">')
     lines.append("    <g>")
     lines.append(
-        '      <animateTransform attributeName="transform" type="translate" from="26 0" to="796 0" dur="9s" repeatCount="indefinite"/>'
+        '      <animateTransform attributeName="transform" type="translate" from="26 0" to="798 0" dur="9s" repeatCount="indefinite"/>'
     )
     lines.append(
         f'      <rect x="0" y="{bay_y + 1}" width="38" height="{bay_h - 2}" fill="url(#vu-scan-grad-{theme_name})"/>'
     )
     lines.append(
-        f'      <line x1="38" y1="{bay_y + 2}" x2="38" y2="{bay_y + bay_h - 2}" stroke="{t["scan_line"]}" stroke-opacity="0.72" stroke-width="1.4"/>'
+        f'      <line x1="38" y1="{bay_y + 2}" x2="38" y2="{bay_y + bay_h - 2}" stroke="{t["scan_line"]}" stroke-opacity="0.72" stroke-width="1.5"/>'
     )
     lines.append(
-        f'      <circle cx="38" cy="{bay_y + bay_h - 5}" r="2.2" fill="{t["peak_cap"]}"/>'
+        f'      <circle cx="38" cy="{bay_y + bay_h - 5}" r="2.4" fill="{t["peak_cap"]}"/>'
     )
     lines.append("    </g>")
     lines.append("  </g>")
     lines.append("")
     lines.append("  <!-- Bottom Month Scale Ruler -->")
     lines.append(
-        f'  <text x="56" y="241" text-anchor="end" fill="{t["text_muted"]}" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.5" letter-spacing="0.8">52W</text>'
+        f'  <text x="56" y="229" text-anchor="end" fill="{t["text_muted"]}" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.5" letter-spacing="0.8">52W</text>'
     )
 
     lines.append(f'  <g stroke="{t["tick"]}" stroke-width="0.9">')
@@ -425,7 +417,7 @@ def render_svg(summary: dict[str, Any], theme_name: str) -> str:
     for w_idx in range(52):
         tx = start_x + w_idx * col_pitch + col_w / 2
         tick_len = 6.0 if w_idx in marker_indices else 3.0
-        lines.append(f'    <line x1="{tx:.1f}" y1="222" x2="{tx:.1f}" y2="{222 + tick_len:.1f}"/>')
+        lines.append(f'    <line x1="{tx:.1f}" y1="210" x2="{tx:.1f}" y2="{210 + tick_len:.1f}"/>')
     lines.append("  </g>")
 
     lines.append(
@@ -433,7 +425,7 @@ def render_svg(summary: dict[str, Any], theme_name: str) -> str:
     )
     for idx, label in month_markers:
         mx = start_x + idx * col_pitch
-        lines.append(f'    <text x="{mx}" y="241">{label}</text>')
+        lines.append(f'    <text x="{mx}" y="229">{label}</text>')
     lines.append("  </g>")
 
     lines.append("</svg>")

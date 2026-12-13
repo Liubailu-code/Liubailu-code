@@ -5,27 +5,28 @@
 
 <br />
 
-Building production-grade **AI Agent systems**, **GraphRAG pipelines**, and **durable backend workflows** — focusing on verification-driven engineering, deterministic orchestration, and clean developer tools.
+专注构建生产级 **AI Agent 系统**、**GraphRAG 知识检索管线** 与 **高可靠后端工作流** — 聚焦验证驱动工程、确定性多智能体编排与克制好用的开发者工具。
 
 <p>
-  <a href="http://8.163.248.60/">Portfolio (Tape Archive)</a> &nbsp;·&nbsp;
-  <a href="mailto:cse.zli24@gzu.edu.cn">Email</a> &nbsp;·&nbsp;
-  <a href="https://github.com/Liubailu-code?tab=repositories">Repositories</a>
+  <a href="http://8.163.248.60/">作品集（试听台）</a> &nbsp;·&nbsp;
+  <a href="mailto:cse.zli24@gzu.edu.cn">邮箱</a> &nbsp;·&nbsp;
+  <a href="https://github.com/Liubailu-code?tab=repositories">全部仓库</a> &nbsp;·&nbsp;
+  <strong>简体中文</strong> / <a href="https://github.com/Liubailu-code/Liubailu-code/blob/main/README.en.md">English</a>
 </p>
 
 ---
 
-### Selected Systems
+### 代表系统 · Selected Systems
 
-| Project | Focus & Architecture | Stack |
+| 项目 | 方向与架构 | 核心技术栈 |
 | :--- | :--- | :--- |
-| **[GitSteward-AI](https://github.com/Liubailu-code/GitSteward-AI)** | Multi-agent GitHub workbench with LangGraph ReAct/DAG orchestration, Milvus + BM25 hybrid RAG, dual-mode MCP retrieval, and HITL approval gates. | `LangGraph` `Milvus` `MCP` `FastAPI` |
-| **[EthnoMedOne](https://github.com/Liubailu-code/EthnoMedone)** | Versioned knowledge graph (130k+ entities) & persistent workflow platform with CJK/vector hybrid retrieval and ONNX cross-encoder reranking. | `Neo4j` `Temporal` `ONNX` `Python` |
-| **[tangram-notes](https://github.com/Liubailu-code/tangram-notes)** | Low-friction multimodal knowledge ingestion & Markdown workspace with async transcription, OCR summarization, and idempotent deduplication. | `FastAPI` `Python` `Multimodal` `Markdown` |
+| **[GitSteward-AI](https://github.com/Liubailu-code/GitSteward-AI)** | 面向 GitHub PR / Issue / CI 的多 Agent 研发协作工作台，支持 LangGraph ReAct/DAG 编排、Milvus + BM25 混合检索、双模 MCP 与人工审批门禁。 | `LangGraph` `Milvus` `MCP` `FastAPI` |
+| **[EthnoMedOne](https://github.com/Liubailu-code/EthnoMedone)** | 13 万+ 实体可溯源知识图谱与持久化工作流平台，打通中英文/向量混合检索与 ONNX 交叉编码重排。 | `Neo4j` `Temporal` `ONNX` `Python` |
+| **[tangram-notes](https://github.com/Liubailu-code/tangram-notes)** | 低摩擦多模态个人碎片知识自动收录工作台，支持音视频转写、识图摘要、幂等去重与结构化 Markdown 归档。 | `FastAPI` `Python` `Multimodal` `Markdown` |
 
 ---
 
-### Stack & Tooling
+### 技术栈与工具链 · Stack & Tooling
 
 ```text
 Agent & AI     Python · LangGraph · PydanticAI · MCP · RAGAS · vLLM · ONNX
