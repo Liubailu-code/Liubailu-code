@@ -1,0 +1,200 @@
+<svg width="840" height="252" viewBox="0 0 840 252" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="12-Month Acoustic Ripples — 168 commits">
+  <defs>
+    <linearGradient id="rp-obsidian-chassis" x1="420" y1="0" x2="420" y2="252" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#161412"/>
+      <stop offset="100%" stop-color="#0E0D0C"/>
+    </linearGradient>
+    <linearGradient id="rp-obsidian-bay" x1="420" y1="46" x2="420" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#191512"/>
+      <stop offset="100%" stop-color="#0B0908"/>
+    </linearGradient>
+    <radialGradient id="rp-obsidian-led" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#E0A458" stop-opacity="0.68"/>
+      <stop offset="100%" stop-color="#E0A458" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="rp-obsidian-clip">
+      <rect x="29" y="47" width="782" height="172" rx="5"/>
+    </clipPath>
+  </defs>
+
+  <!-- Unified Warm Obsidian Anodized Chassis -->
+  <rect x="0.5" y="0.5" width="839" height="251" rx="10" fill="url(#rp-obsidian-chassis)" stroke="#322B24"/>
+
+  <!-- Corner Chassis Micro-Screws -->
+  <g stroke="#2C251F" stroke-width="1" fill="#12100E">
+    <circle cx="13" cy="13" r="3"/><line x1="11.2" y1="11.2" x2="14.8" y2="14.8"/>
+    <circle cx="827" cy="13" r="3"/><line x1="825.2" y1="14.8" x2="828.8" y2="11.2"/>
+    <circle cx="13" cy="239" r="3"/><line x1="11.2" y1="240.8" x2="14.8" y2="237.2"/>
+    <circle cx="827" cy="239" r="3"/><line x1="825.2" y1="237.2" x2="828.8" y2="240.8"/>
+  </g>
+
+  <!-- Top Telemetry Rail -->
+  <line x1="28" y1="38" x2="812" y2="38" stroke="#26211C" stroke-width="1"/>
+  <circle cx="34" cy="21" r="8" fill="url(#rp-obsidian-led)">
+    <animate attributeName="r" values="6;10.5;6" dur="2.8s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.38;0.9;0.38" dur="2.8s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="34" cy="21" r="3.2" fill="#E0A458"/>
+  <text x="46" y="24.5" fill="#A89C8E" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" letter-spacing="1.2">RP-12 // 12-MONTH ACOUSTIC RIPPLES</text>
+  <text x="808" y="24.5" text-anchor="end" fill="#7D7266" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" letter-spacing="0.9">TOTAL 168 · PEAK DEC (114) · 12M FIELD</text>
+
+  <!-- Recessed Acoustic Resonance Chamber -->
+  <rect x="28" y="46" width="784" height="174" rx="6" fill="url(#rp-obsidian-bay)" stroke="#383028" stroke-width="1"/>
+  <g stroke="#241E18" stroke-width="0.75" stroke-dasharray="2 4">
+    <line x1="36" y1="133.0" x2="804" y2="133.0"/>
+    <line x1="36" y1="91.0" x2="804" y2="91.0"/>
+    <line x1="36" y1="175.0" x2="804" y2="175.0"/>
+  </g>
+
+  <!-- 12-Month Scattered Acoustic Ripples (Warm Film Amber) -->
+  <g clip-path="url(#rp-obsidian-clip)">
+    <polyline points="68.0,105.0 132.0,155.0 196.0,99.0 260.0,151.0 324.0,163.0 388.0,111.0 452.0,101.0 516.0,159.0 580.0,115.0 644.0,145.0 708.0,107.0 772.0,153.0" fill="none" stroke="#241E18" stroke-width="1" stroke-dasharray="3 4"/>
+    <circle cx="68.0" cy="105.0" r="10" fill="none" stroke="#4D3C2C" stroke-opacity="0.28" stroke-width="0.8"/>
+    <circle cx="68.0" cy="105.0" r="2.2" fill="#6E553D" fill-opacity="0.65"/>
+    <line x1="68.0" y1="110.0" x2="68.0" y2="220.0" stroke="#241E18" stroke-width="0.7" stroke-dasharray="2 3"/>
+    <circle cx="132.0" cy="155.0" r="10" fill="none" stroke="#4D3C2C" stroke-opacity="0.28" stroke-width="0.8"/>
+    <circle cx="132.0" cy="155.0" r="2.2" fill="#6E553D" fill-opacity="0.65"/>
+    <line x1="132.0" y1="160.0" x2="132.0" y2="220.0" stroke="#241E18" stroke-width="0.7" stroke-dasharray="2 3"/>
+    <circle cx="196.0" cy="99.0" r="22.1" fill="#7D5F42" fill-opacity="0.055" stroke="#7D5F42" stroke-opacity="0.24" stroke-width="0.85"/>
+    <circle cx="196.0" cy="99.0" r="12.3" fill="none" stroke="#7D5F42" stroke-opacity="0.34" stroke-width="1"/>
+    <circle cx="196.0" cy="99.0" r="3.3" fill="none" stroke="#7D5F42" stroke-width="1.2">
+      <animate attributeName="r" from="3.3" to="30.7" dur="4.52s" begin="-0.74s" repeatCount="indefinite"/>
+      <animate attributeName="stroke-opacity" values="0.88;0.42;0" dur="4.52s" begin="-0.74s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="196.0" cy="99.0" r="3.3" fill="none" stroke="#7D5F42" stroke-width="1.2">
+      <animate attributeName="r" from="3.3" to="30.7" dur="4.52s" begin="-3.0s" repeatCount="indefinite"/>
+      <animate attributeName="stroke-opacity" values="0.88;0.42;0" dur="4.52s" begin="-3.0s" repeatCount="indefinite"/>
+    </circle>
+    <line x1="196.0" y1="105.3" x2="196.0" y2="220.0" stroke="#7D5F42" stroke-opacity="0.2" stroke-width="0.8" stroke-dasharray="2 3"/>
+    <circle cx="196.0" cy="99.0" r="6.3" fill="#7D5F42" fill-opacity="0.24">
+      <animate attributeName="r" values="4.8;7.8;4.8" dur="2.6s" begin="-0.4s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="196.0" cy="99.0" r="3.3" fill="#7D5F42"/>
+    <circle cx="260.0" cy="151.0" r="18.7" fill="#73593F" fill-opacity="0.055" stroke="#73593F" stroke-opacity="0.24" stroke-width="0.85"/>
+    <circle cx="260.0" cy="151.0" r="10.4" fill="none" stroke="#73593F" stroke-opacity="0.34" stroke-width="1"/>
+    <circle cx="260.0" cy="151.0" r="3.1" fill="none" stroke="#73593F" stroke-width="1.2">
+      <animate attributeName="r" from="3.1" to="26.0" dur="4.57s" begin="-1.11s" repeatCount="indefinite"/>
+      <animate attributeName="stroke-opacity" values="0.88;0.42;0" dur="4.57s" begin="-1.11s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="260.0" cy="151.0" r="3.1" fill="none" stroke="#73593F" stroke-width="1.2">
+      <animate attributeName="r" from="3.1" to="26.0" dur="4.57s" begin="-3.4s" repeatCount="indefinite"/>
+      <animate attributeName="stroke-opacity" values="0.88;0.42;0" dur="4.57s" begin="-3.4s" repeatCount="indefinite"/>
+    </circle>
+    <line x1="260.0" y1="157.1" x2="260.0" y2="220.0" stroke="#73593F" stroke-opacity="0.2" stroke-width="0.8" stroke-dasharray="2 3"/>
+    <circle cx="260.0" cy="151.0" r="6.1" fill="#73593F" fill-opacity="0.24">
+      <animate attributeName="r" values="4.6;7.6;4.6" dur="2.6s" begin="-0.6s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="260.0" cy="151.0" r="3.1" fill="#73593F"/>
+    <circle cx="324.0" cy="163.0" r="18.7" fill="#73593F" fill-opacity="0.055" stroke="#73593F" stroke-opacity="0.24" stroke-width="0.85"/>
+    <circle cx="324.0" cy="163.0" r="10.4" fill="none" stroke="#73593F" stroke-opacity="0.34" stroke-width="1"/>
+    <circle cx="324.0" cy="163.0" r="3.1" fill="none" stroke="#73593F" stroke-width="1.2">
+      <animate attributeName="r" from="3.1" to="26.0" dur="4.57s" begin="-1.48s" repeatCount="indefinite"/>
+      <animate attributeName="stroke-opacity" values="0.88;0.42;0" dur="4.57s" begin="-1.48s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="324.0" cy="163.0" r="3.1" fill="none" stroke="#73593F" stroke-width="1.2">
+      <animate attributeName="r" from="3.1" to="26.0" dur="4.57s" begin="-3.77s" repeatCount="indefinite"/>
+      <animate attributeName="stroke-opacity" values="0.88;0.42;0" dur="4.57s" begin="-3.77s" repeatCount="indefinite"/>
+    </circle>
+    <line x1="324.0" y1="169.1" x2="324.0" y2="220.0" stroke="#73593F" stroke-opacity="0.2" stroke-width="0.8" stroke-dasharray="2 3"/>
+    <circle cx="324.0" cy="163.0" r="6.1" fill="#73593F" fill-opacity="0.24">
+      <animate attributeName="r" values="4.6;7.6;4.6" dur="2.6s" begin="-0.8s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="324.0" cy="163.0" r="3.1" fill="#73593F"/>
+    <circle cx="388.0" cy="111.0" r="10" fill="none" stroke="#4D3C2C" stroke-opacity="0.28" stroke-width="0.8"/>
+    <circle cx="388.0" cy="111.0" r="2.2" fill="#6E553D" fill-opacity="0.65"/>
+    <line x1="388.0" y1="116.0" x2="388.0" y2="220.0" stroke="#241E18" stroke-width="0.7" stroke-dasharray="2 3"/>
+    <circle cx="452.0" cy="101.0" r="16.8" fill="#6F563D" fill-opacity="0.055" stroke="#6F563D" stroke-opacity="0.24" stroke-width="0.85"/>
+    <circle cx="452.0" cy="101.0" r="9.3" fill="none" stroke="#6F563D" stroke-opacity="0.34" stroke-width="1"/>
+    <circle cx="452.0" cy="101.0" r="3.0" fill="none" stroke="#6F563D" stroke-width="1.2">
+      <animate attributeName="r" from="3.0" to="23.3" dur="4.59s" begin="-2.22s" repeatCount="indefinite"/>
+      <animate attributeName="stroke-opacity" values="0.88;0.42;0" dur="4.59s" begin="-2.22s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="452.0" cy="101.0" r="3.0" fill="none" stroke="#6F563D" stroke-width="1.2">
+      <animate attributeName="r" from="3.0" to="23.3" dur="4.59s" begin="-4.51s" repeatCount="indefinite"/>
+      <animate attributeName="stroke-opacity" values="0.88;0.42;0" dur="4.59s" begin="-4.51s" repeatCount="indefinite"/>
+    </circle>
+    <line x1="452.0" y1="107.0" x2="452.0" y2="220.0" stroke="#6F563D" stroke-opacity="0.2" stroke-width="0.8" stroke-dasharray="2 3"/>
+    <circle cx="452.0" cy="101.0" r="6.0" fill="#6F563D" fill-opacity="0.24">
+      <animate attributeName="r" values="4.5;7.5;4.5" dur="2.6s" begin="-1.2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="452.0" cy="101.0" r="3.0" fill="#6F563D"/>
+    <circle cx="516.0" cy="159.0" r="10" fill="none" stroke="#4D3C2C" stroke-opacity="0.28" stroke-width="0.8"/>
+    <circle cx="516.0" cy="159.0" r="2.2" fill="#6E553D" fill-opacity="0.65"/>
+    <line x1="516.0" y1="164.0" x2="516.0" y2="220.0" stroke="#241E18" stroke-width="0.7" stroke-dasharray="2 3"/>
+    <circle cx="580.0" cy="115.0" r="10" fill="none" stroke="#4D3C2C" stroke-opacity="0.28" stroke-width="0.8"/>
+    <circle cx="580.0" cy="115.0" r="2.2" fill="#6E553D" fill-opacity="0.65"/>
+    <line x1="580.0" y1="120.0" x2="580.0" y2="220.0" stroke="#241E18" stroke-width="0.7" stroke-dasharray="2 3"/>
+    <circle cx="644.0" cy="145.0" r="10" fill="none" stroke="#4D3C2C" stroke-opacity="0.28" stroke-width="0.8"/>
+    <circle cx="644.0" cy="145.0" r="2.2" fill="#6E553D" fill-opacity="0.65"/>
+    <line x1="644.0" y1="150.0" x2="644.0" y2="220.0" stroke="#241E18" stroke-width="0.7" stroke-dasharray="2 3"/>
+    <circle cx="708.0" cy="107.0" r="31.0" fill="#9D754E" fill-opacity="0.055" stroke="#9D754E" stroke-opacity="0.24" stroke-width="0.85"/>
+    <circle cx="708.0" cy="107.0" r="17.2" fill="none" stroke="#9D754E" stroke-opacity="0.34" stroke-width="1"/>
+    <circle cx="708.0" cy="107.0" r="3.9" fill="none" stroke="#9D754E" stroke-width="1.2">
+      <animate attributeName="r" from="3.9" to="43.0" dur="4.35s" begin="-3.7s" repeatCount="indefinite"/>
+      <animate attributeName="stroke-opacity" values="0.88;0.42;0" dur="4.35s" begin="-3.7s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="708.0" cy="107.0" r="3.9" fill="none" stroke="#9D754E" stroke-width="1.2">
+      <animate attributeName="r" from="3.9" to="43.0" dur="4.35s" begin="-1.53s" repeatCount="indefinite"/>
+      <animate attributeName="stroke-opacity" values="0.88;0.42;0" dur="4.35s" begin="-1.53s" repeatCount="indefinite"/>
+    </circle>
+    <line x1="708.0" y1="113.9" x2="708.0" y2="220.0" stroke="#9D754E" stroke-opacity="0.2" stroke-width="0.8" stroke-dasharray="2 3"/>
+    <circle cx="708.0" cy="107.0" r="6.9" fill="#9D754E" fill-opacity="0.24">
+      <animate attributeName="r" values="5.4;8.4;5.4" dur="2.6s" begin="-2.0s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="708.0" cy="107.0" r="3.9" fill="#9D754E"/>
+    <circle cx="772.0" cy="153.0" r="54.7" fill="#F28A38" fill-opacity="0.055" stroke="#F28A38" stroke-opacity="0.24" stroke-width="0.85"/>
+    <circle cx="772.0" cy="153.0" r="30.4" fill="none" stroke="#F28A38" stroke-opacity="0.34" stroke-width="1"/>
+    <circle cx="772.0" cy="153.0" r="6.0" fill="none" stroke="#F28A38" stroke-width="1.55">
+      <animate attributeName="r" from="6.0" to="76.0" dur="3.75s" begin="-0.32s" repeatCount="indefinite"/>
+      <animate attributeName="stroke-opacity" values="0.88;0.42;0" dur="3.75s" begin="-0.32s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="772.0" cy="153.0" r="6.0" fill="none" stroke="#F28A38" stroke-width="1.55">
+      <animate attributeName="r" from="6.0" to="76.0" dur="3.75s" begin="-1.26s" repeatCount="indefinite"/>
+      <animate attributeName="stroke-opacity" values="0.88;0.42;0" dur="3.75s" begin="-1.26s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="772.0" cy="153.0" r="6.0" fill="none" stroke="#F28A38" stroke-width="1.55">
+      <animate attributeName="r" from="6.0" to="76.0" dur="3.75s" begin="-2.2s" repeatCount="indefinite"/>
+      <animate attributeName="stroke-opacity" values="0.88;0.42;0" dur="3.75s" begin="-2.2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="772.0" cy="153.0" r="6.0" fill="none" stroke="#F28A38" stroke-width="1.55">
+      <animate attributeName="r" from="6.0" to="76.0" dur="3.75s" begin="-3.13s" repeatCount="indefinite"/>
+      <animate attributeName="stroke-opacity" values="0.88;0.42;0" dur="3.75s" begin="-3.13s" repeatCount="indefinite"/>
+    </circle>
+    <line x1="772.0" y1="162.0" x2="772.0" y2="220.0" stroke="#F28A38" stroke-opacity="0.2" stroke-width="0.8" stroke-dasharray="2 3"/>
+    <circle cx="772.0" cy="153.0" r="9.0" fill="#F28A38" fill-opacity="0.24">
+      <animate attributeName="r" values="7.5;10.5;7.5" dur="2.6s" begin="-2.2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="772.0" cy="153.0" r="6.0" fill="#F28A38"/>
+    <text x="772.0" y="140.0" text-anchor="middle" fill="#F3ECE1" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.5" font-weight="600">114</text>
+  </g>
+
+  <!-- Bottom Aligned 12-Month Scale Ruler -->
+  <g stroke="#3D342B" stroke-width="0.9">
+    <line x1="68.0" y1="220" x2="68.0" y2="225"/>
+    <line x1="132.0" y1="220" x2="132.0" y2="225"/>
+    <line x1="196.0" y1="220" x2="196.0" y2="225"/>
+    <line x1="260.0" y1="220" x2="260.0" y2="225"/>
+    <line x1="324.0" y1="220" x2="324.0" y2="225"/>
+    <line x1="388.0" y1="220" x2="388.0" y2="225"/>
+    <line x1="452.0" y1="220" x2="452.0" y2="225"/>
+    <line x1="516.0" y1="220" x2="516.0" y2="225"/>
+    <line x1="580.0" y1="220" x2="580.0" y2="225"/>
+    <line x1="644.0" y1="220" x2="644.0" y2="225"/>
+    <line x1="708.0" y1="220" x2="708.0" y2="225"/>
+    <line x1="772.0" y1="220" x2="772.0" y2="225"/>
+  </g>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.5" letter-spacing="0.8" text-anchor="middle">
+    <text x="68.0" y="239" fill="#7D7266">JAN</text>
+    <text x="132.0" y="239" fill="#7D7266">FEB</text>
+    <text x="196.0" y="239" fill="#A89C8E">MAR</text>
+    <text x="260.0" y="239" fill="#A89C8E">APR</text>
+    <text x="324.0" y="239" fill="#A89C8E">MAY</text>
+    <text x="388.0" y="239" fill="#7D7266">JUN</text>
+    <text x="452.0" y="239" fill="#A89C8E">JUL</text>
+    <text x="516.0" y="239" fill="#7D7266">AUG</text>
+    <text x="580.0" y="239" fill="#7D7266">SEP</text>
+    <text x="644.0" y="239" fill="#7D7266">OCT</text>
+    <text x="708.0" y="239" fill="#A89C8E">NOV</text>
+    <text x="772.0" y="239" fill="#F28A38">DEC</text>
+  </g>
+</svg>
